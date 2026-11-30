@@ -12,7 +12,7 @@ let data = null;
 const notified = new Set(); // keys of reminders already shown this run
 
 const dataDir = () => app.getPath('userData');
-const dataFile = () => path.join(dataDir(), 'job-tracker-data.json');
+const dataFile = () => path.join(dataDir(), 'jobgenie-data.json');
 const docsDir = () => path.join(dataDir(), 'documents');
 
 function loadData() {
@@ -52,7 +52,7 @@ function createWindow() {
     height: 860,
     minWidth: 760,
     minHeight: 520,
-    title: 'Job Tracker',
+    title: 'JobGenie',
     icon: path.join(__dirname, 'build', 'icon.png'),
     show: !process.argv.includes('--hidden'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
@@ -72,9 +72,9 @@ function createTray() {
   try {
     const img = nativeImage.createFromPath(path.join(__dirname, 'build', 'tray.png'));
     tray = new Tray(img.isEmpty() ? nativeImage.createEmpty() : img);
-    tray.setToolTip('Job Tracker');
+    tray.setToolTip('JobGenie');
     tray.setContextMenu(Menu.buildFromTemplate([
-      { label: 'Open Job Tracker', click: () => showWindow() },
+      { label: 'Open JobGenie', click: () => showWindow() },
       { label: 'Today', click: () => showWindow('today') },
       { type: 'separator' },
       { label: 'Quit', click: () => { quitting = true; app.quit(); } }
@@ -159,7 +159,7 @@ ipcMain.handle('file:export', async (e, { name, content }) => {
   return true;
 });
 ipcMain.handle('file:import', async () => {
-  const r = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: 'Job Tracker backup', extensions: ['json'] }] });
+  const r = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: 'JobGenie backup', extensions: ['json'] }] });
   if (r.canceled || !r.filePaths[0]) return null;
   return fs.readFileSync(r.filePaths[0], 'utf8');
 });
@@ -170,7 +170,7 @@ app.on('activate', () => showWindow());
 app.on('window-all-closed', () => { if (process.platform !== 'darwin' && !tray) app.quit(); });
 
 app.whenReady().then(() => {
-  if (process.platform === 'win32') app.setAppUserModelId('com.personal.jobtracker');
+  if (process.platform === 'win32') app.setAppUserModelId('com.personal.jobgenie');
   data = loadData();
   createWindow();
   createTray();

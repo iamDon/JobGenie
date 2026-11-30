@@ -1,9 +1,9 @@
-/* Job Tracker — window logic. Works inside the desktop app (window.desktop) or a plain browser (localStorage). */
+/* JobGenie — window logic. Works inside the desktop app (window.desktop) or a plain browser (localStorage). */
 (function () {
   'use strict';
   const L = window.JobLogic;
   const D = window.desktop || null;
-  const STORAGE_KEY = 'job-tracker-data';
+  const STORAGE_KEY = 'jobgenie-data';
   const FONT_SIZES = [12, 13.5, 15, 16.5, 18, 20, 22.5];
   const FONT_ZERO = 2; // index of the default size
 
@@ -955,7 +955,7 @@
         <div style="margin-top:.75rem" class="list">
           <label class="row"><input type="checkbox" name="notifications" ${s.notifications ? 'checked' : ''}> Show computer notifications for follow-ups, interviews and thank-you notes</label>
           <label class="row"><input type="checkbox" name="keepInTray" ${s.keepInTray ? 'checked' : ''}> Keep running in the menu bar when the window is closed (so reminders still arrive)</label>
-          <label class="row"><input type="checkbox" name="openAtLogin" ${s.openAtLogin ? 'checked' : ''}> Start Job Tracker when I log in to my computer</label>
+          <label class="row"><input type="checkbox" name="openAtLogin" ${s.openAtLogin ? 'checked' : ''}> Start JobGenie when I log in to my computer</label>
         </div></fieldset>
         <fieldset><legend>Statuses</legend><p class="small muted" style="margin-top:0">Rename, reorder, add or remove. “In progress” statuses get follow-up reminders.</p>${listEditor('le-status', s.statuses, true)}</fieldset>
         <div class="settings-lists">
@@ -1031,7 +1031,7 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  function exportBackup() { download(`job-tracker-backup-${today()}.json`, JSON.stringify(data, null, 2), 'application/json'); }
+  function exportBackup() { download(`jobgenie-backup-${today()}.json`, JSON.stringify(data, null, 2), 'application/json'); }
   function exportCsv() {
     const cols = ['Company', 'Position', 'Status', 'Likelihood', 'Location', 'Salary', 'Date applied', 'Deadline', 'Last contacted', 'Next follow-up',
       'Main contact', 'Contact phone', 'Contact email', 'Resume used', 'Cover letter used', 'Tags', 'Website', 'Interviews', 'Notes'];
@@ -1042,7 +1042,7 @@
       lines.push([j.company, j.position, j.status, j.likelihood, j.location, j.salary, j.dateApplied, j.deadline, L.lastContact(j), L.nextFollowUp(j, S()) || '',
         c.name, c.phone, c.email, (j.resume || {}).label, (j.coverLetter || {}).label, (j.tags || []).join('; '), j.url, (j.interviews || []).length, j.notes].map(q).join(','));
     }
-    download(`job-tracker-${today()}.csv`, '﻿' + lines.join('\r\n'), 'text/csv');
+    download(`jobgenie-${today()}.csv`, '﻿' + lines.join('\r\n'), 'text/csv');
   }
   async function importBackup(done) {
     let text = null;
@@ -1057,8 +1057,8 @@
     }
     if (!text) return;
     let parsed;
-    try { parsed = JSON.parse(text); } catch (e) { toast('That file is not a Job Tracker backup'); return; }
-    if (!parsed || !Array.isArray(parsed.jobs)) { toast('That file is not a Job Tracker backup'); return; }
+    try { parsed = JSON.parse(text); } catch (e) { toast('That file is not a JobGenie backup'); return; }
+    if (!parsed || !Array.isArray(parsed.jobs)) { toast('That file is not a JobGenie backup'); return; }
     if (!confirm(`Replace your current data (${data.jobs.length} jobs) with this backup (${parsed.jobs.length} jobs)?`)) return;
     data = L.withDefaults(parsed);
     if (done) done();

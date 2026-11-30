@@ -1,6 +1,6 @@
 {
-  "name": "job-tracker",
-  "productName": "Job Tracker",
+  "name": "jobgenie",
+  "productName": "JobGenie",
   "version": "1.0.0",
   "description": "A private job-application tracker with follow-up reminders that lives on your computer.",
   "main": "main.js",
@@ -12,8 +12,8 @@
     "dist": "electron-builder"
   },
   "build": {
-    "appId": "com.personal.jobtracker",
-    "productName": "Job Tracker",
+    "appId": "com.personal.jobgenie",
+    "productName": "JobGenie",
     "files": ["main.js", "preload.js", "src/**/*", "build/icon.png", "build/tray.png", "build/tray@2x.png"],
     "directories": { "output": "dist", "buildResources": "build" },
     "mac": {

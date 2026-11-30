@@ -1,4 +1,4 @@
-name: Build Job Tracker app
+name: Build JobGenie app
 
 on:
   workflow_dispatch:

@@ -43,21 +43,21 @@ After step 4 above, run:
 npm run dist:mac
 ```
 
-Open `dist/Job Tracker-1.0.0-arm64.dmg` and drag **Job Tracker** into **Applications**. Because you built it on your own Mac, it opens without security warnings.
+Open `dist/JobGenie-1.0.0-arm64.dmg` and drag **JobGenie** into **Applications**. Because you built it on your own Mac, it opens without security warnings.
 
-You can also download a ready-made `.dmg` from this repository's **Actions** tab (the run named "Build Job Tracker app", under **Artifacts**). macOS will say the app "can't be verified" because it isn't signed with a paid Apple developer certificate. To open it anyway, run this once in Terminal:
+You can also download a ready-made `.dmg` from this repository's **Actions** tab (the run named "Build JobGenie app", under **Artifacts**). macOS will say the app "can't be verified" because it isn't signed with a paid Apple developer certificate. To open it anyway, run this once in Terminal:
 
 ```bash
-xattr -cr "/Applications/Job Tracker.app"
+xattr -cr "/Applications/JobGenie.app"
 ```
 
 ### Turn on notifications
 
-The first time a reminder fires, macOS asks whether Job Tracker may send notifications. Click **Allow**. You can change this later in **System Settings → Notifications → Job Tracker**.
+The first time a reminder fires, macOS asks whether JobGenie may send notifications. Click **Allow**. You can change this later in **System Settings → Notifications → JobGenie**.
 
 ## Where your data lives
 
-`~/Library/Application Support/Job Tracker/job-tracker-data.json`. Uploaded resumes and cover letters are copied into the `documents` folder next to it. **Settings → Save a backup…** exports everything to a single file, and the app also keeps a `.bak` copy of the previous save automatically.
+`~/Library/Application Support/JobGenie/jobgenie-data.json`. Uploaded resumes and cover letters are copied into the `documents` folder next to it. **Settings → Save a backup…** exports everything to a single file, and the app also keeps a `.bak` copy of the previous save automatically.
 
 ## Customizing
 
