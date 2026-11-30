@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+  <title>Job Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="sidebar" aria-label="Views">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Job Tracker</div>
+      <button class="nav" data-view="today">Today <span class="count" id="countToday"></span></button>
+      <button class="nav" data-view="dashboard">Dashboard</button>
+      <button class="nav" data-view="sheet">Spreadsheet</button>
+      <button class="nav" data-view="contacts">Contacts</button>
+      <button class="nav" data-view="templates">Message templates</button>
+      <div class="spacer"></div>
+      <button class="nav" id="openSettings">Settings</button>
+    </nav>
+
+    <div class="main">
+      <header class="topbar">
+        <input type="search" id="search" placeholder="Search companies, roles, contacts, tags, notes…" aria-label="Search">
+        <div class="font-size" role="group" aria-label="Text size">
+          <button id="fontDown" title="Smaller text (Ctrl -)">A−</button>
+          <button id="fontUp" title="Larger text (Ctrl +)">A+</button>
+        </div>
+        <button class="primary" id="addJob">+ Add job</button>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="jobDialog" class="big"></dialog>
+  <dialog id="contactDialog"></dialog>
+  <dialog id="activityDialog"></dialog>
+  <dialog id="interviewDialog"></dialog>
+  <dialog id="templateDialog"></dialog>
+  <dialog id="useTemplateDialog"></dialog>
+  <dialog id="settingsDialog" class="big"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
